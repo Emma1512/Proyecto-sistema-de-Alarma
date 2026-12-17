@@ -86,54 +86,6 @@ Al armar, el sistema mide durante 3 s el máximo del ruido de fondo y fija el um
 | Fuente externa de 5 V | En el proyecto, una fuente ATX |
 | Protoboard y cables | |
 
-## Conexiones
-
-### ESP32 central
-
-| Componente | Terminal | Destino |
-|---|---|---|
-| Micrófono | VCC | 3,3 V |
-| Micrófono | GND | GND |
-| Micrófono | A0 | GPIO 34 |
-| HC-SR04 | VCC | 5 V |
-| HC-SR04 | GND | GND |
-| HC-SR04 | TRIG | GPIO 16 |
-| HC-SR04 | ECHO | GPIO 17 (con divisor resistivo) |
-| LED | Ánodo | Resistencia de 220 Ω y GPIO 18 |
-| LED | Cátodo | GND |
-| Buzzer activo | Positivo | Resistencia de 220 Ω y GPIO 27 |
-| Buzzer activo | Negativo | GND |
-| Servo | Señal | GPIO 19 |
-| Servo | VCC | 5 V de la fuente externa |
-| Servo | GND | GND |
-| ESP32-CAM | IO12 (señal de captura) | GPIO 33 |
-
-### Teclado 4x4
-
-Pines del conector de izquierda a derecha, con las teclas hacia arriba:
-
-| Pin del teclado | Cable | GPIO |
-|---|---|---|
-| 1 | Rojo | 13 |
-| 2 | Naranja | 14 |
-| 3 | Amarillo | 21 |
-| 4 | Verde | 22 |
-| 5 | Azul | 23 |
-| 6 | Gris | 25 |
-| 7 | Blanco | 26 |
-| 8 | Negro | 32 |
-
-En el código, las filas son `{32, 26, 25, 23}` y las columnas `{22, 21, 14, 13}`. El teclado no necesita alimentación.
-
-### ESP32-CAM y alimentación
-
-| Terminal | Destino |
-|---|---|
-| 5V | Fuente externa de 5 V |
-| GND | GND común |
-| IO12 | GPIO 33 del ESP32 central |
-
-El ESP32 central se alimenta por USB o con un cargador. La ESP32-CAM, el HC-SR04 y el servo se alimentan desde la fuente externa de 5 V, y **todos los GND están unidos**. La ESP32-CAM consume picos altos al transmitir por Wi-Fi: con una alimentación débil se reinicia (brownout).
 
 ## Software
 
