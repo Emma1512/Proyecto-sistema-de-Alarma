@@ -97,8 +97,8 @@ void servirArchivo() {
 // ===========================
 // Enter your WiFi credentials
 // ===========================
-const char *ssid = "EmmaP";
-const char *password = "samsung1234";
+const char *ssid = "WIFI";
+const char *password = "WIFIPASSWD";
 
 void startCameraServer();
 void setupLedFlash();
